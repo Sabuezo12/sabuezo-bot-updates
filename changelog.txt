@@ -1,3 +1,15 @@
+3.1.32 - Teamhunt, Party y combate coordinado
+- TargetBot incorpora Teamhunt: roles, guia y tanque, seguimiento cercano sin adelantarse, formacion rapida y busqueda del guia durante el tiempo configurado al perderlo de vista.
+- CaveBot conserva su interruptor y observa el avance de la ruta mientras sigue al equipo; retoma el recorrido al terminar la busqueda. Se corrigen bloqueos al regresar tras morir.
+- Party se integra en Teamhunt con paginas compactas para equipo, invitaciones, relevo y ajustes. La administracion de Party conserva su interruptor independiente.
+- Apoyo del equipo coordina bonificaciones de vocacion, curas y ayuda a aliados en peligro. Prioriza magos, Paladin y Monk; el Knight conserva la prioridad de curacion que necesite. Pociones de ayuda seleccionables por arrastre, cuando el servidor permita usarlas en aliados.
+- El relevo al ir a refill permite elegir sucesor o prioriza Knight, Monk, Paladin y magos; espera la confirmacion del liderazgo y evita seguir al personaje que fue a comprar.
+- Follow admite un leader principal y alternativas por prioridad. Teamhunt usa la posicion nativa de Party antes que Navi y conserva el trafico de apoyo limitado a la party.
+- AttackBot mejora la rotacion del Sorcerer segun su postura, el dano estimado en Dinamico y la confirmacion de pasos antes de waves y beams. Los Twin Bursts valoran su bonificacion sobre monstruos con mas del 60% de vida.
+- El guia que tambien es tanque conserva el lure y la pausa dinamica configurados; sus seguidores mantienen la formacion y no activan los movimientos individuales que interfieren con ella.
+- CaveBot despeja monstruos que bloquean el paso con areas habilitadas aunque no pueda seleccionarlos ni reciba una senal fiable de invisibilidad; conserva el waypoint y las protecciones de combate.
+- Se mantienen todos los ajustes, perfiles, rutas y mejoras anteriores. Teamhunt necesita TargetBot y Teamhunt activados; las funciones de Party se configuran por separado.
+
 3.1.31 - Licencias, Navi por mundo y TargetBot Dinamico
 - Licencia: en Ajustes > Licencia pegas tu clave de RinoBot; queda atada a tu PC y se renueva sola. Sin una clave valida el bot carga pero las macros esperan hasta que la pegues; nunca se detiene en plena partida.
 - Navi: cada mundo tiene su propia sala (Thornia y Aurera ya no se mezclan), la lista es mas compacta con vocacion y nivel, el mapa usa el pin del minimapa y gasta muchisimo menos datos.
@@ -29,13 +41,13 @@
 - Perfiles crea una copia del indice, recupera ajustes si se pierde o cambia la carpeta del Helper y deja el diagnostico en perfiles.txt.
 - CaveBot recuerda las grietas donde cae y puede rodearlas; conserva la caminata normal y los cambios de piso previstos.
 - La revision corrige Probar para que no ejecute reglas visuales ni guarde cambios de storage, y evita confundir escaleras del historial o cruces de otra ruta con grietas.
-- Incluye los cambios 126-130 de Claude, la revision de Codex y todas las mejoras anteriores; mantiene perfiles, rutas y configuraciones personales.
+- Incluye las mejoras de combate, funciones y recuperacion de perfiles, junto con todas las mejoras anteriores; mantiene perfiles, rutas y configuraciones personales.
 
 3.1.28 - CaveBot: regreso de piso y correccion de Divine Grenade
 - CaveBot puede regresar tras una caida o un cambio de piso accidental, buscando escaleras, huecos, soga o accesos de la ruta y del minimapa sin cambiar la caminata normal.
 - La opcion Volver si cambio de piso se guarda por personaje: encendida en perfiles nuevos y opcional en los existentes. Incluye avisos de la causa probable, exani tera sin soga y un freno contra cruces repetidos.
 - AttackBot corrige Divine Grenade en Thornia: admite su apuntado nativo y conserva la cantidad de monstruos, las condiciones y los cooldowns configurados.
-- Incluye conjuntamente los cambios 123, 124 y 125 de Claude, la correccion de Codex y las mejoras anteriores; conserva perfiles, rutas y configuraciones personales.
+- Incluye las mejoras de ruta, movimiento y Divine Grenade, junto con las mejoras anteriores; conserva perfiles, rutas y configuraciones personales.
 
 3.1.27 - CaveBot: caminata anterior y jugadores bloqueadores
 - CaveBot vuelve a su caminata anterior y retira la recuperacion automatica por caidas y las nuevas busquedas entre pisos que provocaban bloqueos y bucles.
