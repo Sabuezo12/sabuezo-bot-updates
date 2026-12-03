@@ -1,3 +1,15 @@
+3.1.33 - Teamhunt como una caza real y refill en equipo
+- Teamhunt sigue los roles de una caza real: el lider o Knight tanquea y recoge el loot, Paladin y Monk atraen la manada hacia el Knight y los magos se quedan detras; si un mago queda con monstruos encima, el Knight acude y usa exeta res.
+- El mago con monstruos encima no se mueve mientras tenga ayuda cerca y solo huye si nadie puede asistirlo o su vida baja demasiado. Paladin y Monk usan su regla dentro del area de combate.
+- Apoyo del equipo: el Knight elegido es el unico que camina hacia el aliado en peligro; los casos leves esperan detras de los peligros reales y el Knight ayuda solo con mana suficiente.
+- Nueva opcion en Teamhunt: solo el lider de party recoge el loot de los cuerpos cercanos a el.
+- Nueva opcion en Teamhunt: refill en equipo. Quien sale a reponer avisa al grupo, el resto espera retenido junto a la ruta y se reagrupa al volver; sin necesidad propia no se retiene mas de diez minutos.
+- Accion compartida: si el leader queda fuera de vista, el seguidor retoma la accion que el leader estaba haciendo, dentro de unos limites seguros de tiempo y distancia, antes de volver a la ruta.
+- Supreme Cube respeta el combate: no se usa con monstruos encima, en zona de proteccion ni con el bloqueo de combate activo.
+- Teamhunt escribe un registro de decisiones en _diagnostics/teamhunt-<personaje>.txt para revisar fases, roles, peligro y huidas; apagado no gasta trabajo.
+- Navi: las versiones anteriores sin licencia ya no reciben Navi y ven un aviso con los pasos para actualizar.
+- Se mantienen todos los ajustes, perfiles, rutas y mejoras anteriores. Teamhunt necesita TargetBot y Teamhunt activados.
+
 3.1.32 - Teamhunt, Party y combate coordinado
 - TargetBot incorpora Teamhunt: roles, guia y tanque, seguimiento cercano sin adelantarse, formacion rapida y busqueda del guia durante el tiempo configurado al perderlo de vista.
 - CaveBot conserva su interruptor y observa el avance de la ruta mientras sigue al equipo; retoma el recorrido al terminar la busqueda. Se corrigen bloqueos al regresar tras morir.
