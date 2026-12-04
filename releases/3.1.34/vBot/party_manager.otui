@@ -1,0 +1,474 @@
+AutoPartyName < HelperThemeLabel
+  background-color: alpha
+  text-offset: 2 0
+  focusable: true
+  height: 18
+  $focus:
+    background-color: #18434a
+  HelperThemeButton
+    id: remove
+    text: x
+    anchors.right: parent.right
+    width: 18
+    height: 17
+
+AutoPartyListWindow < Panel
+  size: 366 244
+
+  HelperThemeButton
+    id: membersTab
+    anchors.top: parent.top
+    margin-top: 0
+    anchors.left: parent.left
+    margin-left: 0
+    width: 87
+    height: 22
+    text: Equipo
+    height: 20
+
+  HelperThemeButton
+    id: invitesTab
+    anchors.top: parent.top
+    margin-top: 0
+    anchors.left: parent.left
+    margin-left: 93
+    width: 87
+    height: 22
+    text: Invitar
+    height: 20
+
+  HelperThemeButton
+    id: refillTab
+    anchors.top: parent.top
+    margin-top: 0
+    anchors.left: parent.left
+    margin-left: 186
+    width: 87
+    height: 22
+    text: Relevo
+    height: 20
+
+  HelperThemeButton
+    id: settingsTab
+    anchors.top: parent.top
+    margin-top: 0
+    anchors.left: parent.left
+    margin-left: 279
+    width: 87
+    height: 22
+    text: Ajustes
+    height: 20
+
+  HelperThemeLabel
+    id: partySummary
+    anchors.top: parent.top
+    margin-top: 0
+    anchors.left: parent.left
+    margin-left: 0
+    width: 1
+    height: 22
+    height: 1
+    visible: false
+
+  HelperThemeCheck
+    id: autoEnabled
+    anchors.top: parent.top
+    margin-top: 0
+    anchors.left: parent.left
+    margin-left: 0
+    width: 1
+    height: 22
+    height: 1
+    visible: false
+
+  HelperThemeButton
+    id: closeButton
+    anchors.top: parent.top
+    margin-top: 0
+    anchors.left: parent.left
+    margin-left: 0
+    width: 1
+    height: 22
+    height: 1
+    visible: false
+
+  HelperThemeLabel
+    id: partyStatus
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    height: 30
+    text-wrap: true
+    text: Auto Party desactivado.
+
+  Panel
+    id: membersPage
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: membersTab.bottom
+    margin-top: 4
+    anchors.bottom: partyStatus.top
+    margin-bottom: 4
+    visible: true
+
+    HelperThemeCombo
+      id: currentMember
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+
+    HelperThemeButton
+      id: kickMember
+      tooltip: Expulsa al miembro seleccionado. Requiere ser lider; el servidor confirma la salida.
+      anchors.top: parent.top
+      margin-top: 26
+      anchors.left: parent.left
+      margin-left: 0
+      width: 104
+      height: 22
+      text: Expulsar
+
+    HelperThemeButton
+      id: passMember
+      tooltip: Pasa el liderazgo al miembro seleccionado, visible y en la party.
+      anchors.top: parent.top
+      margin-top: 26
+      anchors.left: parent.left
+      margin-left: 110
+      width: 136
+      height: 22
+      text: Pasar liderazgo
+
+    HelperThemeButton
+      id: leaveParty
+      tooltip: Sale de la party y apaga su administracion automatica para evitar reingresar al momento.
+      anchors.top: parent.top
+      margin-top: 26
+      anchors.left: parent.left
+      margin-left: 252
+      width: 114
+      height: 22
+      text: Salir y pausar
+
+    HelperThemeButton
+      id: partyInfo
+      anchors.top: parent.top
+      margin-top: 54
+      anchors.left: parent.left
+      margin-left: 0
+      width: 110
+      height: 22
+      text: Info !party
+
+    HelperThemeCheck
+      id: autoShare
+      anchors.top: parent.top
+      margin-top: 54
+      anchors.right: parent.right
+      width: 130
+      height: 22
+      text: Compartir XP
+      height: 20
+
+    HelperThemeLabel
+      id: lblLeader
+      anchors.top: parent.top
+      margin-top: 82
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      text: Lideres de confianza (separados por coma)
+      height: 18
+
+    HelperThemeInput
+      id: txtLeader
+      anchors.top: parent.top
+      margin-top: 102
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      tooltip: Acepta invitaciones y devuelve el liderazgo a estos nombres al regresar. Quedan protegidos de expulsion automatica.
+
+  Panel
+    id: invitesPage
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: membersTab.bottom
+    margin-top: 4
+    anchors.bottom: partyStatus.top
+    margin-bottom: 4
+    visible: false
+
+    HelperThemeLabel
+      id: lblParty
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.left: parent.left
+      margin-left: 0
+      width: 190
+      height: 22
+      text: Lista para invitar
+      height: 22
+
+    HelperThemeButton
+      id: addTeam
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.right: parent.right
+      width: 150
+      height: 22
+      text: Agregar party actual
+
+    HelperThemeList
+      id: lstAutoParty
+      anchors.top: parent.top
+      margin-top: 26
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      height: 74
+      margin-right: 14
+      padding: 1
+      vertical-scrollbar: AutoPartyListListScrollBar
+
+    VerticalScrollBar
+      id: AutoPartyListListScrollBar
+      anchors.top: lstAutoParty.top
+      anchors.bottom: lstAutoParty.bottom
+      anchors.right: parent.right
+      width: 12
+      step: 18
+      pixels-scroll: true
+
+    HelperThemeInput
+      id: playerName
+      anchors.top: parent.top
+      margin-top: 104
+      anchors.left: parent.left
+      margin-left: 0
+      width: 280
+      height: 22
+
+    HelperThemeButton
+      id: addPlayer
+      anchors.top: parent.top
+      margin-top: 104
+      anchors.right: parent.right
+      width: 80
+      height: 22
+      text: Agregar
+
+    HelperThemeCheck
+      id: inviteMsg
+      anchors.top: parent.top
+      margin-top: 132
+      anchors.left: parent.left
+      margin-left: 0
+      width: 184
+      height: 22
+      text: Invitar/aceptar con frase
+      height: 20
+
+    HelperThemeInput
+      id: inviteTxt
+      anchors.top: parent.top
+      margin-top: 132
+      anchors.right: parent.right
+      width: 176
+      height: 22
+      tooltip: Frase exacta. Solo acepta una invitacion de tus lideres de confianza.
+
+    HelperThemeCheck
+      id: messageListOnly
+      anchors.top: parent.top
+      margin-top: 158
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      text: Frase solo para lista y lideres
+      height: 20
+
+  Panel
+    id: refillPage
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: membersTab.bottom
+    margin-top: 4
+    anchors.bottom: partyStatus.top
+    margin-bottom: 4
+    visible: false
+
+    HelperThemeCheck
+      id: leaderRelay
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      text: Relevo al ir a refill
+      height: 20
+      tooltip: Activalo en los integrantes. Pasa el mando, espera confirmacion y sale; se reintegra al volver a la caza.
+
+    HelperThemeLabel
+      id: refillLeaderTitle
+      anchors.top: parent.top
+      margin-top: 26
+      anchors.left: parent.left
+      margin-left: 0
+      width: 104
+      height: 22
+      text: Lider en refill:
+
+    HelperThemeCombo
+      id: refillLeaderName
+      anchors.top: parent.top
+      margin-top: 26
+      anchors.right: parent.right
+      width: 258
+      height: 22
+      tooltip: Nombre exclusivo o Auto: Knight > Monk > Paladin > magos. Solo miembros disponibles con identidad conocida.
+
+    HelperThemeLabel
+      id: relayHint
+      anchors.top: parent.top
+      margin-top: 54
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      text: Al volver a la caza se reintegra. Tus lideres de confianza pueden recuperar el mando. Activa el relevo en los integrantes.
+      height: 48
+      text-wrap: true
+
+    HelperThemeCheck
+      id: passLeader
+      anchors.top: parent.top
+      margin-top: 110
+      anchors.left: parent.left
+      margin-left: 0
+      width: 172
+      height: 22
+      text: Pasar siempre a:
+      height: 20
+      tooltip: Opcion independiente del refill; pasa el mando tambien durante la caza.
+
+    HelperThemeInput
+      id: passLeaderName
+      anchors.top: parent.top
+      margin-top: 110
+      anchors.right: parent.right
+      width: 188
+      height: 22
+
+    HelperThemeLabel
+      id: passHint
+      anchors.top: parent.top
+      margin-top: 140
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      text: Pasar siempre a se aplica tambien fuera del refill. Dejalo apagado si solo quieres el relevo de arriba.
+      height: 40
+      text-wrap: true
+
+  Panel
+    id: settingsPage
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: membersTab.bottom
+    margin-top: 4
+    anchors.bottom: partyStatus.top
+    margin-bottom: 4
+    visible: false
+
+    HelperThemeCheck
+      id: kickNoShare
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.left: parent.left
+      margin-left: 0
+      width: 292
+      height: 22
+      text: Expulsar sin compartir XP (s)
+      height: 20
+
+    HelperThemeInput
+      id: kickNoShareMinutes
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.right: parent.right
+      width: 64
+      height: 22
+      tooltip: Segundos continuos sin compartir: 15 a 3600. Respeta los nombres protegidos y el refill.
+
+    HelperThemeLabel
+      id: protectedTitle
+      anchors.top: parent.top
+      margin-top: 28
+      anchors.left: parent.left
+      margin-left: 0
+      width: 104
+      height: 22
+      text: Protegidos:
+
+    HelperThemeInput
+      id: protectedNames
+      anchors.top: parent.top
+      margin-top: 28
+      anchors.right: parent.right
+      width: 258
+      height: 22
+      tooltip: Nombres separados por coma; no se expulsan automaticamente.
+
+    HelperThemeCheck
+      id: serverCommands
+      anchors.top: parent.top
+      margin-top: 56
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.right: parent.right
+      height: 22
+      text: Usar !partykick / !partyexit
+      height: 20
+
+    HelperThemeButton
+      id: reinviteList
+      tooltip: Activa la administracion de party y permite volver a invitar a los expulsados de tu lista.
+      anchors.top: parent.top
+      margin-top: 86
+      anchors.left: parent.left
+      margin-left: 0
+      width: 140
+      height: 22
+      text: Reinvitar lista
+
+    HelperThemeButton
+      id: partySupport
+      anchors.top: parent.top
+      margin-top: 86
+      anchors.right: parent.right
+      width: 180
+      height: 22
+      text: Apoyo del equipo
+
+    HelperThemeButton
+      id: info
+      anchors.top: parent.top
+      margin-top: 118
+      anchors.left: parent.left
+      margin-left: 0
+      width: 70
+      height: 22
+      text: Creditos
+      color: yellow
+
+      @onClick: g_platform.openUrl("https://www.paypal.com/donate/?business=8XSU4KTS2V9PN&no_recurring=0&item_name=OTC+AND+OTS+SCRIPTS&currency_code=USD")

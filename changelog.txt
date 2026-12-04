@@ -1,3 +1,11 @@
+3.1.34 - Teamhunt con el Follow normal, mejores waves y supplies mas fiables
+- Teamhunt camina y se acomoda con el Follow normal hacia el leader de la party, y no cruza escaleras ni pozos fuera de la ruta mientras sigue al leader.
+- Teamhunt elige tanque cuando falta el Knight (Monk antes que Paladin; el Druid aguanta) y reparte las tareas segun las vocaciones presentes.
+- Sorcerer y Druid se colocan en la cruz del tanque, donde sus waves alcanzan a mas monstruos.
+- AttackBot: Balanced Brawl y Divine Dazzle solo cuentan los monstruos que el spell realmente cambia, sin gastarse con monstruos ya sueltos o fuera de alcance.
+- Supplies: si el servidor informa una cuenta positiva se usa aunque las mochilas abiertas muestren mas, y asi el supply check vuelve a comprar; queda una linea de diagnostico para ver la mochila duplicada.
+- Se mantienen todos los ajustes, perfiles, rutas y mejoras anteriores. Teamhunt necesita TargetBot y Teamhunt activados.
+
 3.1.33 - Teamhunt como una caza real y refill en equipo
 - Teamhunt sigue los roles de una caza real: el lider o Knight tanquea y recoge el loot, Paladin y Monk atraen la manada hacia el Knight y los magos se quedan detras; si un mago queda con monstruos encima, el Knight acude y usa exeta res.
 - El mago con monstruos encima no se mueve mientras tenga ayuda cerca y solo huye si nadie puede asistirlo o su vida baja demasiado. Paladin y Monk usan su regla dentro del area de combate.
