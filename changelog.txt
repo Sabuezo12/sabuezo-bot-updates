@@ -1,3 +1,13 @@
+3.1.35 - Teamhunt: reunion, refill, ayuda de party y memoria al recargar
+- Teamhunt espera a los companeros separados y los seguidores vuelven a buscar al guia; el guia que necesita supplies o va de refill continua su recorrido sin esperar al equipo.
+- El refill en equipo distingue la salida del regreso para evitar viajes encadenados; muestra el tiempo estimado de vuelta y los motivos por los que falta un companero.
+- Navi limita los avisos de seguimiento a la party y a sus seguidores recientes, e intercambia pedidos de ayuda al Knight con su respuesta.
+- Teamhunt y el apoyo de party evaluan el peligro segun la vocacion: magos con seis o mas monstruos y mana bajo 40%; Paladin y Monk con mana bajo 20%. El Knight mantiene su funcion de tanque.
+- Al apartarse por peligro, Teamhunt busca a un companero que pueda curar, dar mana o rescatar, segun lo que necesita el personaje.
+- La Huida PvP puede avisar a la party para que los companeros cercanos salgan por su propia ruta; requiere Navi, apoyo de party y Huida PvP habilitados, con una salida valida.
+- Las recargas liberan los manejadores de cargas anteriores del bot y agregan diagnosticos para revisar la memoria y la limpieza de esos manejadores.
+- Se conservan los perfiles, rutas, preferencias y mejoras anteriores. La coordinacion del equipo requiere versiones compatibles y las funciones correspondientes activadas.
+
 3.1.34 - Teamhunt con el Follow normal, mejores waves y supplies mas fiables
 - Teamhunt camina y se acomoda con el Follow normal hacia el leader de la party, y no cruza escaleras ni pozos fuera de la ruta mientras sigue al leader.
 - Teamhunt elige tanque cuando falta el Knight (Monk antes que Paladin; el Druid aguanta) y reparte las tareas segun las vocaciones presentes.
@@ -313,22 +323,22 @@
 - Prepara RinoBot 3.1.2 conservando la base clasica durante la primera fase.
 - Mantiene los respaldos, comprobaciones de hashes y protecciones de recuperacion/desarrollo.
 
-3.1.1 - RinoBot RPG y actualización completa
-- Nueva interfaz RinoBot con el rinoceronte original, categorías visuales y favoritos.
-- Inicio con personaje, vocación, nivel, guild, montura y resumen de sesión/ruta.
+3.1.1 - RinoBot RPG y actualizacion completa
+- Nueva interfaz RinoBot con el rinoceronte original, categorias visuales y favoritos.
+- Inicio con personaje, vocacion, nivel, guild, montura y resumen de sesion/ruta.
 - Iconos flotantes transparentes, clic derecho para configurar y arrastre con Mover iconos ON.
 - Inmortal: SSA y Energy Ring con mochilas cerradas y prioridad de Energy Ring frente a Might Ring.
-- AttackBot: catálogo, iconos y vista de áreas; elección entre spells disponibles y alineación con CaveBot ON.
-- TargetBot integrado, tooltips en varias líneas, espera de flecha y prioridad del movimiento manual.
-- Waypoints numerados con visualización opcional y revisión del contador de muertes.
-- Corrección del botón Recargar y del autorrechazo del updater/loader durante una actualización completa.
+- AttackBot: catalogo, iconos y vista de areas; eleccion entre spells disponibles y alineacion con CaveBot ON.
+- TargetBot integrado, tooltips en varias lineas, espera de flecha y prioridad del movimiento manual.
+- Waypoints numerados con visualizacion opcional y revision del contador de muertes.
+- Correccion del boton Recargar y del autorrechazo del updater/loader durante una actualizacion completa.
 - Conserva perfiles, heals, supplies, rutas, scripts personales y preferencias existentes.
-- Incluye 324 archivos oficiales. Validación local: 3432 comprobaciones simuladas y 127 fuentes Lua compiladas.
+- Incluye 324 archivos oficiales. Validacion local: 3432 comprobaciones simuladas y 127 fuentes Lua compiladas.
 
-3.0.29 - Puente del clásico a RinoBot
-- Instala el updater transaccional y conserva primero la base clásica.
-- Tras recargar obtiene RinoBot 3.1.1; con la opción automática ON continúa por sí mismo.
-- La opción automática OFF se respeta. Sin Updater hay que instalarlo una primera vez.
+3.0.29 - Puente del clasico a RinoBot
+- Instala el updater transaccional y conserva primero la base clasica.
+- Tras recargar obtiene RinoBot 3.1.1; con la opcion automatica ON continua por si mismo.
+- La opcion automatica OFF se respeta. Sin Updater hay que instalarlo una primera vez.
 
 3.0.28 - Updater renovado y ajuste ON/OFF
 - Updater By: Sabuezo estrena una ventana compacta con el estilo de Navi, cierre con X y acceso con estado y version desde Main.
@@ -350,7 +360,7 @@
 
 3.0.26 - Exivas sin tope y Punto exiva en Navi
 - Se elimina el limite fijo de tres observadores: todos los miembros disponibles con tracker y posicion reciente pueden responder a la ronda.
-- La redundancia se filtra por vision real del iniciador: los companeros que aparecen en su pantalla no dicen exiva para esa ronda; se retira la exclusión por distancia minima entre observadores.
+- La redundancia se filtra por vision real del iniciador: los companeros que aparecen en su pantalla no dicen exiva para esa ronda; se retira la exclusion por distancia minima entre observadores.
 - La rediscovery incorpora companeros tardios sin repetir hechizos de quienes ya respondieron; se mantienen los controles de cancelacion, caducidad, pausa y cooldown.
 - Se agrega Punto exiva junto a Mini mapa para abrir Navi centrado en la posicion aproximada, exacta o ultima vista del objetivo, con los marcadores del grupo y nombres al pasar el mouse.
 - La vista del objetivo conserva las distancias medidas desde el iniciador; Centrar mapa vuelve a su perspectiva y el minimapa del cliente sigue independiente.
