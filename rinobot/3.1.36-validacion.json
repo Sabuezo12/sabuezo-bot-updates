@@ -1,0 +1,30 @@
+{
+  "version": "3.1.36",
+  "officialFiles": 443,
+  "filesChanged": 98,
+  "compiledLuaFiles": 229,
+  "checks": {
+    "luaCompilation": "PASS",
+    "cleanInstall": "PASS",
+    "upgradeFrom3.1.33_3.1.34_3.1.35": "PASS",
+    "updaterRollbackAndTamperedDownload": "PASS",
+    "pushMax": "PASS",
+    "naviFollowRoutes": "PASS",
+    "followArrival": "PASS",
+    "publicDownloadHashes": "PASS"
+  },
+  "nativeClientTests": {
+    "Thornia": "Inicio y recarga en copia aislada.",
+    "KratosBaiak": "Inicio y ocho recargas en copia aislada; memoria estable en 33.6 MB."
+  },
+  "packageSha256": "826cd5c22464493691c452df1e42613602e899f8752c24d779cab1218dd7769d",
+  "packageSize": 4247869,
+  "automaticChannel": "stable",
+  "liveGameplayConfirmedByReleaseTests": false,
+  "limits": [
+    "No se probo en Aurera ni en Nefera con esta version.",
+    "Cuatro pruebas antiguas de relevos por Navi fallan porque esperan tiempos anteriores, que se acortaron a proposito.",
+    "Movimiento, combate y acciones de NPC requieren confirmacion en partida.",
+    "La licencia usa un servidor nuevo: las claves anteriores no sirven. Sin una clave nueva, el bot se detiene en la carga siguiente a la actualizacion."
+  ]
+}
