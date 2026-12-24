@@ -1,0 +1,580 @@
+ComboPlusFollowAlternatives < Panel
+  height: 100
+  margin-top: 4
+
+  HelperThemeLabel
+    id: heading
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: choose.left
+    margin-right: 6
+    height: 22
+    text: Alternativas (una por linea)
+    text-align: left
+
+  HelperThemeButton
+    id: choose
+    anchors.top: parent.top
+    anchors.right: parent.right
+    size: 100 22
+    text: Agregar jugador
+
+  HelperThemeMultiline
+    id: textEdit
+    anchors.top: choose.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    margin-top: 4
+    text-align: topLeft
+    placeholder: Otro leader\nUn tercer leader
+
+ComboPlusLeaderRow < Panel
+  height: 24
+  margin-top: 2
+
+  HelperThemeInput
+    id: textEdit
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: choose.left
+    margin-right: 6
+    height: 22
+    text-align: left
+
+  HelperThemeButton
+    id: choose
+    anchors.top: parent.top
+    anchors.right: parent.right
+    size: 100 22
+    text: Elegir jugador
+    text-align: center
+
+ComboPlusTriggerRow < Panel
+  height: 20
+  margin-top: 2
+
+  HelperThemePower
+    id: offensive
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin-right: 3
+    height: 20
+    text: Solo UE
+    text-align: center
+
+  HelperThemePower
+    id: list
+    anchors.top: parent.top
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin-left: 3
+    height: 20
+    text: Mi lista
+    text-align: center
+
+ComboPlusScrollBar < Panel
+  height: 22
+  margin-top: 2
+
+  UIWidget
+    id: text
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 208
+    height: 16
+    text-align: left
+
+  HorizontalScrollBar
+    id: scroll
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: text.right
+    anchors.right: parent.right
+    margin-left: 6
+    height: 12
+    minimum: 0
+    maximum: 10
+    step: 1
+
+ComboPlusTextEdit < Panel
+  height: 24
+  margin-top: 2
+
+  UIWidget
+    id: text
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 136
+    height: 16
+    text-align: left
+
+  HelperThemeInput
+    id: textEdit
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: text.right
+    anchors.right: parent.right
+    margin-left: 4
+    height: 22
+    text-align: left
+
+ComboPlusWallIds < Panel
+  height: 56
+  margin-top: 2
+
+  UIWidget
+    id: text
+    height: 14
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    text-align: left
+
+  HelperThemeMultiline
+    id: textEdit
+    anchors.top: prev.bottom
+    anchors.bottom: parent.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 2
+    text-wrap: true
+    text-align: left
+
+ComboPlusItem < Panel
+  height: 28
+  margin-top: 2
+
+  UIWidget
+    id: text
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 136
+    height: 16
+    text-align: left
+
+  BotItem
+    id: item
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: text.right
+    margin-left: 4
+    size: 26 26
+
+ComboPlusCheckBox < HelperThemeToggle
+  height: 20
+  margin-top: 2
+
+ComboPlusModeRow < Panel
+  height: 24
+  margin-top: 2
+
+  UIWidget
+    id: text
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 136
+    height: 16
+    text-align: left
+
+  HelperThemePower
+    id: autoButton
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: text.right
+    margin-left: 4
+    width: 80
+    height: 20
+    text: Auto
+    text-align: center
+
+  HelperThemePower
+    id: halfButton
+    anchors.top: autoButton.top
+    anchors.left: autoButton.right
+    anchors.right: parent.right
+    margin-left: 4
+    height: 20
+    text: Semicirculo
+    text-align: center
+
+// Compact rows of the Combo window (one row per idea: switch + its rune, switch + its text, a
+// three-way choice). The single-purpose rows above stay for the Follow window.
+ComboPlusLeaderPair < Panel
+  height: 24
+  margin-top: 2
+
+  HelperThemeInput
+    id: left
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin-right: 3
+    height: 22
+    text-align: left
+    placeholder: Lider 2 (opcional)
+
+  HelperThemeInput
+    id: right
+    anchors.top: parent.top
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin-left: 3
+    height: 22
+    text-align: left
+    placeholder: Lider 3 (opcional)
+
+ComboPlusTogglePair < Panel
+  height: 22
+  margin-top: 2
+
+  ComboPlusCheckBox
+    id: left
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.horizontalCenter
+    margin-top: 0
+    margin-right: 3
+
+  ComboPlusCheckBox
+    id: right
+    anchors.top: parent.top
+    anchors.left: parent.horizontalCenter
+    anchors.right: parent.right
+    margin-top: 0
+    margin-left: 3
+
+ComboPlusToggleItem < Panel
+  height: 28
+  margin-top: 2
+
+  ComboPlusCheckBox
+    id: toggle
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    anchors.right: item.left
+    margin-top: 0
+    margin-right: 6
+
+  BotItem
+    id: item
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    size: 26 26
+
+ComboPlusToggleEdit < Panel
+  height: 24
+  margin-top: 2
+
+  ComboPlusCheckBox
+    id: toggle
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 250
+    margin-top: 0
+
+  HelperThemeInput
+    id: textEdit
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: toggle.right
+    anchors.right: parent.right
+    margin-left: 6
+    height: 22
+    text-align: left
+
+ComboPlusChoiceRow < Panel
+  height: 24
+  margin-top: 2
+
+  UIWidget
+    id: text
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 100
+    height: 16
+    text-align: left
+
+  HelperThemePower
+    id: first
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: text.right
+    width: 56
+    height: 20
+    text-align: center
+
+  HelperThemePower
+    id: second
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: first.right
+    margin-left: 4
+    width: 150
+    height: 20
+    text-align: center
+
+  HelperThemePower
+    id: third
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: second.right
+    anchors.right: parent.right
+    margin-left: 4
+    height: 20
+    text-align: center
+
+ComboPlusWallRow < Panel
+  height: 28
+  margin-top: 2
+
+  UIWidget
+    id: text
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: parent.left
+    width: 100
+    height: 16
+    text-align: left
+
+  HelperThemePower
+    id: first
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: text.right
+    width: 56
+    height: 20
+    text-align: center
+    text: OFF
+
+  HelperThemePower
+    id: second
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: first.right
+    margin-left: 4
+    width: 130
+    height: 20
+    text-align: center
+    text: Auto
+
+  HelperThemePower
+    id: third
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.left: second.right
+    anchors.right: item.left
+    margin-left: 4
+    margin-right: 6
+    height: 20
+    text-align: center
+    text: Semicirculo
+
+  BotItem
+    id: item
+    anchors.verticalCenter: parent.verticalCenter
+    anchors.right: parent.right
+    size: 26 26
+
+ComboPlusSection < UIWidget
+  height: 16
+  margin-top: 4
+  font: verdana-11px-antialised
+  color: #ffaa00
+  text-align: left
+
+ComboPlusHint < HelperThemeLabel
+  height: 62
+  margin-top: 10
+  color: #a9bbc6
+  text-align: left
+  text-wrap: true
+
+ComboPlusBody < HelperThemeSection
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  padding: 5
+  layout:
+    type: verticalBox
+    fit-children: true
+
+ComboPlusGroupList < Panel
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  layout:
+    type: verticalBox
+    fit-children: true
+
+ComboPlusGroup < HelperThemeSection
+  margin-top: 4
+  padding: 5
+  layout:
+    type: verticalBox
+    fit-children: true
+
+ComboPlusWindow < HelperThemeWindow
+  text: Combo y Magic Wall
+  size: 520 500
+  padding: 8
+  padding-top: 30
+
+  HelperThemeLabel
+    id: heading
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: master.left
+    margin-right: 8
+    height: 20
+    text: Combo y Magic Wall
+    color: #50d7d4
+    text-align: left
+
+  HelperThemePower
+    id: master
+    anchors.top: parent.top
+    anchors.right: parent.right
+    size: 88 20
+    text: Combo ON
+    text-align: center
+
+  HelperThemeLabel
+    id: status
+    anchors.top: heading.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 44
+    text-align: left
+    text-wrap: true
+    color: #b6d8dd
+
+  VerticalScrollBar
+    id: comboScroll
+    anchors.top: status.bottom
+    anchors.bottom: separator.top
+    anchors.right: parent.right
+    margin-top: 4
+    margin-bottom: 4
+    step: 30
+    pixels-scroll: true
+
+  HelperThemeScroll
+    id: comboPage
+    anchors.top: comboScroll.top
+    anchors.bottom: comboScroll.bottom
+    anchors.left: parent.left
+    anchors.right: comboScroll.left
+    margin-right: 4
+    vertical-scrollbar: comboScroll
+
+    ComboPlusGroupList
+      id: body
+
+  HelperThemeDivider
+    id: separator
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: closeButton.top
+    margin-bottom: 4
+
+  HelperThemePower
+    id: advancedButton
+    anchors.left: parent.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    size: 130 22
+    text: Mostrar avanzado
+    text-align: center
+
+  HelperThemeLabel
+    anchors.left: advancedButton.right
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-left: 8
+    margin-right: 8
+    height: 18
+    text: Se guarda al cambiar cada control.
+    text-align: left
+    color: #a9bbc6
+
+  HelperThemeButton
+    id: closeButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 62 22
+    text: Cerrar
+    text-align: center
+
+// Combate > Follow (vBot/follow_panel.lua). Same ids as ComboPlusWindow, so the skin paints it alike.
+FollowWindow < HelperThemeWindow
+  text: Follow
+  size: 470 560
+  padding: 8
+  padding-top: 30
+
+  HelperThemeLabel
+    id: heading
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: master.left
+    margin-right: 8
+    height: 20
+    text: Seguir a un jugador
+    color: #50d7d4
+    text-align: left
+
+  HelperThemePower
+    id: master
+    anchors.top: parent.top
+    anchors.right: parent.right
+    size: 96 20
+    text: Follow OFF
+    text-align: center
+
+  HelperThemeLabel
+    id: status
+    anchors.top: heading.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 32
+    text-align: left
+    text-wrap: true
+    color: #b6d8dd
+
+  VerticalScrollBar
+    id: comboScroll
+    anchors.top: status.bottom
+    anchors.bottom: separator.top
+    anchors.right: parent.right
+    margin-top: 4
+    margin-bottom: 4
+    step: 30
+    pixels-scroll: true
+
+  HelperThemeScroll
+    id: comboPage
+    anchors.top: comboScroll.top
+    anchors.bottom: comboScroll.bottom
+    anchors.left: parent.left
+    anchors.right: comboScroll.left
+    margin-right: 4
+    vertical-scrollbar: comboScroll
+
+    ComboPlusGroupList
+      id: body
+
+  HelperThemeDivider
+    id: separator
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.bottom: closeButton.top
+    margin-bottom: 4
+
+  HelperThemeLabel
+    anchors.left: parent.left
+    anchors.right: closeButton.left
+    anchors.verticalCenter: closeButton.verticalCenter
+    margin-right: 8
+    height: 18
+    text: Los cambios se guardan al momento.
+    text-align: left
+    color: #a9bbc6
+
+  HelperThemeButton
+    id: closeButton
+    anchors.bottom: parent.bottom
+    anchors.right: parent.right
+    size: 62 22
+    text: Cerrar
+    text-align: center

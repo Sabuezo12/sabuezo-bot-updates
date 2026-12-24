@@ -1,0 +1,183 @@
+DruidCustomComboPopupMenu < HelperThemeComboPopupMenu
+DruidCustomComboPopupMenuButton < HelperThemeComboPopupMenuButton
+DruidCustomCombo < HelperThemeCombo
+  @onSetup: |
+    self:addOption("Exura Boost")
+    self:addOption("Exura Haste")
+    self:addOption("Exura Tempo")
+
+DruidCustomSpin < HelperThemeSpin
+  size: 50 18
+  step: 1
+  editable: true
+  text-align: center
+  font: verdana-11px-antialised
+
+DruidCustomWindow < HelperThemeWindow
+  !text: tr('DruidCustom')
+  size: 300 342
+  @onEscape: self:hide()
+
+  HelperThemeCheck
+    id: drainEnabled
+    anchors.top: parent.top
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: 16
+    text: Mana Drain (exevo mas vor)
+
+  HelperThemeLabel
+    id: drainManaLabel
+    anchors.top: drainEnabled.bottom
+    anchors.left: parent.left
+    margin-top: 9
+    margin-left: 18
+    width: 190
+    height: 16
+    text: Con mana por debajo de (%)
+
+  DruidCustomSpin
+    id: drainMana
+    anchors.top: drainManaLabel.top
+    anchors.right: parent.right
+    margin-top: -1
+    minimum: 5
+    maximum: 100
+
+  HelperThemeLabel
+    id: drainMonstersLabel
+    anchors.top: drainManaLabel.bottom
+    anchors.left: parent.left
+    margin-top: 9
+    margin-left: 18
+    width: 190
+    height: 16
+    text: Minimo de monstruos alrededor
+
+  DruidCustomSpin
+    id: drainMonsters
+    anchors.top: drainMonstersLabel.top
+    anchors.right: parent.right
+    margin-top: -1
+    minimum: 1
+    maximum: 8
+
+  HelperThemeCheck
+    id: drainPlayers
+    anchors.top: drainMonstersLabel.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 8
+    margin-left: 18
+    height: 16
+    text: Tambien contra jugadores que me atacan
+    tooltip: Si un jugador te ataco en los ultimos 10 s y esta en el area, lo lanza aunque tengas el mana alto. Nunca cuenta party, guild ni amigos.
+
+  HelperThemeDivider
+    id: middle
+    anchors.left: parent.left
+    anchors.right: parent.right
+    anchors.top: drainPlayers.bottom
+    margin-top: 10
+
+  HelperThemeCheck
+    id: alliesEnabled
+    anchors.top: middle.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 16
+    text: Exura a aliados (con skull blanca)
+
+  HelperThemeLabel
+    id: allySpellLabel
+    anchors.top: alliesEnabled.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    margin-left: 18
+    width: 80
+    height: 16
+    text: Hechizo
+
+  DruidCustomCombo
+    id: allySpell
+    anchors.top: allySpellLabel.top
+    anchors.right: parent.right
+    margin-top: -2
+    width: 140
+    height: 18
+    font: verdana-11px-antialised
+
+  HelperThemeLabel
+    id: sourcesLabel
+    anchors.top: allySpellLabel.bottom
+    anchors.left: parent.left
+    margin-top: 10
+    margin-left: 18
+    width: 200
+    height: 16
+    text: Aliados en pantalla de:
+
+  HelperThemeCheck
+    id: party
+    anchors.top: sourcesLabel.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    margin-left: 18
+    width: 62
+    height: 16
+    text: Party
+
+  HelperThemeCheck
+    id: guild
+    anchors.top: party.top
+    anchors.left: party.right
+    margin-left: 6
+    width: 62
+    height: 16
+    text: Guild
+
+  HelperThemeCheck
+    id: friends
+    anchors.top: party.top
+    anchors.left: guild.right
+    margin-left: 6
+    width: 120
+    height: 16
+    text: Lista de amigos
+
+  HelperThemeLabel
+    id: hint
+    anchors.top: party.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 42
+    text-wrap: true
+    color: #a6b3bf
+    text: Rota entre los aliados: cada uno cada 10 s y un hechizo cada 3 s. Primero se cura; sin skull blanca solo Mana Drain.
+
+  HelperThemeLabel
+    id: status
+    anchors.top: hint.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 4
+    height: 16
+    color: #8fe3dc
+    text: -
+
+  HelperThemeDivider
+    id: separator
+    anchors.right: parent.right
+    anchors.left: parent.left
+    anchors.bottom: closeButton.top
+    margin-bottom: 8
+
+  HelperThemeButton
+    id: closeButton
+    !text: tr('Close')
+    font: verdana-11px-antialised
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    size: 55 21

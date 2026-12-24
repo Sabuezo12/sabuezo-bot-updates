@@ -1,0 +1,364 @@
+TeamhuntWindow < HelperThemeWindow
+  text: Teamhunt
+  size: 388 316
+  padding: 10
+  @onEscape: self:hide()
+
+  HelperThemePower
+    id: master
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 0
+    height: 22
+    text: Teamhunt
+    anchors.right: parent.right
+    $on:
+      text: Teamhunt ON
+    $!on:
+      text: Teamhunt OFF
+
+  HelperThemeLabel
+    id: status
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 24
+    height: 28
+    anchors.right: parent.right
+    text-wrap: true
+
+  HelperThemeButton
+    id: settingsTab
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 54
+    width: 116
+    height: 20
+    text: Movimiento
+
+  HelperThemeButton
+    id: partyTab
+    anchors.left: parent.left
+    margin-left: 122
+    anchors.top: parent.top
+    margin-top: 54
+    width: 116
+    height: 20
+    text: Party
+
+  HelperThemeButton
+    id: helpTab
+    anchors.left: parent.left
+    margin-left: 244
+    anchors.top: parent.top
+    margin-top: 54
+    width: 122
+    height: 20
+    text: Ayuda
+
+  Panel
+    id: mainPage
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 78
+    anchors.right: parent.right
+    anchors.bottom: close.top
+    margin-bottom: 4
+    visible: true
+
+    HelperThemeLabel
+      id: roleLabel
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 0
+      width: 48
+      height: 20
+      text: Tu rol
+
+    HelperThemeCombo
+      id: role
+      anchors.left: parent.left
+      margin-left: 52
+      anchors.top: parent.top
+      margin-top: 0
+      width: 314
+      height: 20
+      tooltip: Auto usa tu vocacion; el rol manual cambia tu tarea en la formacion. Tanque: el Knight; sin Knight el Monk y despues el Paladin. Poner Tanque a mano tiene prioridad.
+
+    HelperThemeLabel
+      id: guideLabel
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 25
+      width: 36
+      height: 20
+      text: Guia
+
+    HelperThemeCombo
+      id: guide
+      anchors.left: parent.left
+      margin-left: 40
+      anchors.top: parent.top
+      margin-top: 25
+      width: 138
+      height: 20
+      tooltip: A quien acompanas. Auto prioriza al lider de party; puedes fijar otro miembro.
+
+    HelperThemeLabel
+      id: tankLabel
+      anchors.left: parent.left
+      margin-left: 188
+      anchors.top: parent.top
+      margin-top: 25
+      width: 45
+      height: 20
+      text: Tanque
+
+    HelperThemeCombo
+      id: tank
+      anchors.left: parent.left
+      margin-left: 236
+      anchors.top: parent.top
+      margin-top: 25
+      width: 130
+      height: 20
+      tooltip: Centro de la formacion de combate; puede ser distinto del guia. En Auto: el Knight; sin Knight el Monk y despues el Paladin. A un mago nadie le lleva la manada.
+
+    HelperThemeCheck
+      id: follow
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 51
+      width: 181
+      height: 18
+      text: Seguir cerca y detras
+      tooltip: Sigue al leader de la party (o al guia escrito) con el mismo motor del Follow normal, a la distancia de Cerca y sin ponerse delante. Funciona con Follow OFF. Para parar esta escolta, desmarca aqui o apaga Teamhunt.
+
+    HelperThemeCheck
+      id: formation
+      anchors.left: parent.left
+      margin-left: 188
+      anchors.top: parent.top
+      margin-top: 51
+      width: 178
+      height: 18
+      text: Acomodar para combatir
+      tooltip: Con el guia a la vista te acomoda Follow en Combate (waves desde la separacion, nunca del lado de la manada). Sin el guia a la vista, o si guias tu, busca un puesto util.
+
+    HelperThemeCheck
+      id: waitTeam
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 72
+      width: 181
+      height: 18
+      text: Esperar al equipo
+      tooltip: Si soy el guia, espero brevemente al equipo. El limite lo indica Espera; no congela a un guia manual.
+
+    HelperThemeCheck
+      id: support
+      anchors.left: parent.left
+      margin-left: 188
+      anchors.top: parent.top
+      margin-top: 72
+      width: 178
+      height: 18
+      text: Curas, rescates y buffs
+      tooltip: Usa los ajustes de Apoyo del equipo, respetando spells OFF, cooldowns y seguridad.
+
+    HelperThemeLabel
+      id: closeLabel
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 98
+      width: 42
+      height: 20
+      text: Cerca
+
+    HelperThemeInput
+      id: closeDistance
+      anchors.left: parent.left
+      margin-left: 45
+      anchors.top: parent.top
+      margin-top: 98
+      width: 34
+      height: 20
+      tooltip: Separacion del Follow con el guia, de 1 a 5 SQM. Por defecto 3.
+
+    HelperThemeLabel
+      id: radiusLabel
+      anchors.left: parent.left
+      margin-left: 122
+      anchors.top: parent.top
+      margin-top: 98
+      width: 40
+      height: 20
+      text: Radio
+
+    HelperThemeInput
+      id: radius
+      anchors.left: parent.left
+      margin-left: 165
+      anchors.top: parent.top
+      margin-top: 98
+      width: 34
+      height: 20
+      tooltip: Radio de combate alrededor del tanque, de 2 a 7 SQM; tambien respeta Cerca.
+
+    HelperThemeLabel
+      id: waitLabel
+      anchors.left: parent.left
+      margin-left: 238
+      anchors.top: parent.top
+      margin-top: 98
+      width: 72
+      height: 20
+      text: Espera (s)
+
+    HelperThemeInput
+      id: waitMax
+      anchors.left: parent.left
+      margin-left: 314
+      anchors.top: parent.top
+      margin-top: 98
+      width: 52
+      height: 20
+      tooltip: Espera maxima del guia, de 0 a 10 segundos.
+
+    HelperThemeLabel
+      id: searchLabel
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 124
+      width: 114
+      height: 20
+      text: Buscar al lider (s)
+      tooltip: Tras perder de vista al guia, usar party/Navi durante este plazo; despues continua CaveBot.
+
+    HelperThemeInput
+      id: searchMax
+      anchors.left: parent.left
+      margin-left: 117
+      anchors.top: parent.top
+      margin-top: 124
+      width: 40
+      height: 20
+      tooltip: De 0 a 120 segundos; 0 devuelve el movimiento a CaveBot al perder al guia. No reinicia el plazo al recibir posiciones.
+
+    HelperThemeLabel
+      id: traffic
+      anchors.left: parent.left
+      margin-left: 170
+      anchors.top: parent.top
+      margin-top: 124
+      width: 196
+      height: 16
+      tooltip: Solo esta party. Mana por cambios de estado y consulta puntual; fuera de party no se publica.
+
+    HelperThemeCheck
+      id: leaderLoot
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 148
+      width: 366
+      height: 18
+      text: Solo el lider de party recoge loot
+      tooltip: Como en una teamhunt real: el lider, junto a los monstruos, abre los cuerpos cerca de el. Los demas no dejan su puesto por ellos y solo recogen lo que muere lejos del lider. Sin lider en pantalla, cada uno recoge como siempre.
+
+    HelperThemeCheck
+      id: teamRefill
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 170
+      width: 181
+      height: 18
+      text: Refill en equipo
+      tooltip: Si a alguien le faltan supplies, el guia lleva a todos a refill en su supply check. Cada uno hace el refill de su propia ruta a la vez (cubo, depot, venta, compras) y se esperan en el label de caza. Necesita Navi y la misma ruta en todos. Sin guia con esta opcion, cada uno va solo como antes.
+
+    HelperThemeLabel
+      id: regroupLabel
+      anchors.left: parent.left
+      margin-left: 188
+      anchors.top: parent.top
+      margin-top: 170
+      width: 110
+      height: 20
+      text: Reunir equipo (s)
+      tooltip: Al volver de un refill en equipo, cuanto esperar como maximo en el label de caza a los que faltan.
+
+    HelperThemeInput
+      id: regroupMax
+      anchors.left: parent.left
+      margin-left: 302
+      anchors.top: parent.top
+      margin-top: 170
+      width: 64
+      height: 20
+      tooltip: De 0 a 600 segundos; 0 no espera. Mientras espera, el TargetBot sigue peleando.
+
+  Panel
+    id: partyPage
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-top: 78
+    anchors.right: parent.right
+    anchors.bottom: close.top
+    margin-bottom: 4
+    visible: false
+
+    HelperThemeLabel
+      id: partyPending
+      anchors.fill: parent
+      text-wrap: true
+      text: Party estara disponible al terminar la carga.
+
+  Panel
+    id: helpPage
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 78
+    anchors.right: parent.right
+    anchors.bottom: close.top
+    margin-bottom: 4
+    visible: false
+
+    HelperThemeMultiline
+      id: helpText
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      editable: false
+      text-align: topLeft
+
+  HelperThemeButton
+    id: supportSetup
+    anchors.left: parent.left
+    margin-left: 0
+    width: 146
+    height: 22
+    text: Abrir apoyo del equipo
+    anchors.bottom: parent.bottom
+
+  HelperThemeButton
+    id: close
+    anchors.left: parent.left
+    margin-left: 294
+    width: 72
+    height: 22
+    text: Cerrar
+    anchors.bottom: parent.bottom

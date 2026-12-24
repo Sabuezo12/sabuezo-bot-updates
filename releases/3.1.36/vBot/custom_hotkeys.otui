@@ -1,0 +1,568 @@
+CustomHotkeyStepRow < HelperThemeButton
+  height: 24
+  text-align: left
+  margin-top: 2
+
+CustomHotkeyRow < Panel
+  height: 46
+  margin-top: 3
+  background-color: #101b1d
+  border-width: 1
+  border-color: #314246
+
+  HelperThemeCheck
+    id: enabled
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 5
+    margin-top: 12
+    size: 18 20
+    text: 
+
+  HelperThemeButton
+    id: key
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 27
+    margin-top: 5
+    size: 112 34
+    text: Sin tecla
+
+  HelperThemeLabel
+    id: name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 146
+    margin-top: 4
+    size: 210 18
+    text: 
+
+  HelperThemeLabel
+    id: detail
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 146
+    margin-top: 23
+    size: 210 18
+    text: 
+
+  HelperThemeButton
+    id: edit
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 363
+    margin-top: 12
+    size: 54 22
+    text: Editar
+
+  HelperThemeButton
+    id: duplicate
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 421
+    margin-top: 12
+    size: 46 22
+    text: Dup.
+    tooltip: Duplicar grupo con otra tecla
+
+  HelperThemeButton
+    id: copy
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 471
+    margin-top: 12
+    size: 56 22
+    text: Copiar
+    tooltip: Copiar a otro perfil
+
+  HelperThemeButton
+    id: remove
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 532
+    margin-top: 12
+    size: 24 22
+    text: X
+    tooltip: Borrar grupo
+
+CustomHotkeysWindow < HelperThemeWindow
+  id: CustomHotkeysWindow
+  text: Hotkeys multiaccion
+  size: 600 390
+  @onEscape: self:hide()
+
+  HelperThemeCheck
+    id: master
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 0
+    size: 156 22
+    text: Hotkeys activadas
+
+  HelperThemeLabel
+    id: summary
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 163
+    margin-top: 0
+    size: 210 22
+    text: 
+
+  HelperThemeButton
+    id: add
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 380
+    margin-top: 0
+    size: 96 22
+    text: Crear hotkey
+
+  HelperThemeButton
+    id: cancelAll
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 480
+    margin-top: 0
+    size: 86 22
+    text: Detener todo
+
+  HelperThemeScroll
+    id: list
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 30
+    size: 566 245
+    layout: verticalBox
+    vertical-scrollbar: listScrollBar
+
+  VerticalScrollBar
+    id: listScrollBar
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 568
+    margin-top: 30
+    size: 10 245
+    step: 24
+    pixels-scroll: true
+
+  HelperThemeLabel
+    id: last
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 281
+    size: 566 32
+    text: Sin acciones todavia.
+    text-wrap: true
+    text-align: left
+
+  HelperThemeLabel
+    id: hint
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 318
+    size: 566 36
+    text: Editar permite combinar acciones en una tecla. F1-F12 y Ctrl/Alt funcionan al escribir; las demas teclas respetan el chat.
+    text-wrap: true
+    text-align: left
+
+CustomHotkeyEditor < HelperThemeWindow
+  id: CustomHotkeyEditor
+  text: Editor de hotkey
+  size: 600 550
+  @onEscape: self:hide()
+
+  HelperThemeLabel
+    id: nameLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 0
+    size: 55 20
+    text: Nombre
+
+  HelperThemeInput
+    id: name
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 58
+    margin-top: 0
+    size: 351 22
+    text: 
+
+  HelperThemeButton
+    id: key
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 416
+    margin-top: 0
+    size: 150 22
+    text: Sin tecla
+
+  HelperThemeCombo
+    id: mode
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 29
+    size: 180 22
+
+  HelperThemeCombo
+    id: busy
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 188
+    margin-top: 29
+    size: 228 22
+
+  HelperThemeLabel
+    id: modeHint
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 424
+    margin-top: 29
+    size: 142 22
+    text: Modo / al repetir
+    text-align: left
+
+  HelperThemeScroll
+    id: steps
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 60
+    size: 552 115
+    layout: verticalBox
+    vertical-scrollbar: stepScroll
+
+  VerticalScrollBar
+    id: stepScroll
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 556
+    margin-top: 60
+    size: 10 115
+    step: 24
+    pixels-scroll: true
+
+  HelperThemeButton
+    id: addStep
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 181
+    size: 105 22
+    text: + Accion
+
+  HelperThemeButton
+    id: up
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 111
+    margin-top: 181
+    size: 65 22
+    text: Subir
+
+  HelperThemeButton
+    id: down
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 182
+    margin-top: 181
+    size: 65 22
+    text: Bajar
+
+  HelperThemeButton
+    id: removeStep
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 253
+    margin-top: 181
+    size: 90 22
+    text: Quitar paso
+
+  HelperThemeLabel
+    id: titleStep
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 351
+    margin-top: 181
+    size: 215 22
+    text: 
+
+  HelperThemeCheck
+    id: stepOn
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 211
+    size: 116 22
+    text: Paso activo
+
+  HelperThemeCombo
+    id: kind
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 124
+    margin-top: 211
+    size: 195 22
+
+  HelperThemeLabel
+    id: valueLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 239
+    size: 566 17
+    text: Texto / ID del objeto / funcion / script
+    text-align: left
+
+  HelperThemeInput
+    id: value
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 262
+    size: 566 24
+    text: 
+
+  BotItem
+    id: item
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 256
+    size: 34 34
+    visible: false
+
+  HelperThemeCombo
+    id: func
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 262
+    size: 566 24
+    visible: false
+
+  HelperThemeButton
+    id: script
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 262
+    size: 566 24
+    text: Editar codigo Lua...
+    visible: false
+
+  HelperThemeLabel
+    id: delayLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 299
+    size: 150 18
+    text: Espera antes (ms)
+
+  HelperThemeInput
+    id: delayMs
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 154
+    margin-top: 297
+    size: 78 22
+    text: 0
+
+  HelperThemeCheck
+    id: waitReady
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 241
+    margin-top: 297
+    size: 166 22
+    text: Esperar si no esta lista
+
+  HelperThemeLabel
+    id: timeoutLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 414
+    margin-top: 299
+    size: 75 18
+    text: Limite ms
+
+  HelperThemeInput
+    id: timeoutMs
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 490
+    margin-top: 297
+    size: 76 22
+    text: 5000
+
+  HelperThemeLabel
+    id: conditionsTitle
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 328
+    size: 566 18
+    text: Condiciones opcionales (vacio = sin limite; deben cumplirse todas)
+    text-align: left
+
+  HelperThemeLabel
+    id: hpLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 353
+    size: 95 20
+    text: Vida < %
+
+  HelperThemeInput
+    id: hpBelow
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 100
+    margin-top: 351
+    size: 66 22
+    text: 
+
+  HelperThemeLabel
+    id: mpLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 190
+    margin-top: 353
+    size: 95 20
+    text: Mana < %
+
+  HelperThemeInput
+    id: mpBelow
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 285
+    margin-top: 351
+    size: 66 22
+    text: 
+
+  HelperThemeLabel
+    id: minManaLabel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 378
+    margin-top: 353
+    size: 110 20
+    text: Mana >= %
+
+  HelperThemeInput
+    id: mpAbove
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 490
+    margin-top: 351
+    size: 76 22
+    text: 
+
+  HelperThemeCheck
+    id: targetRequired
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 383
+    size: 210 22
+    text: Solo con objetivo
+
+  HelperThemeCheck
+    id: itemAvailable
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 241
+    margin-top: 383
+    size: 325 22
+    text: Solo si tengo el objeto visible
+
+  HelperThemeLabel
+    id: notice
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 414
+    size: 566 55
+    text: 
+    text-wrap: true
+    text-align: left
+
+  HelperThemeLabel
+    id: rules
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 471
+    size: 310 38
+    text: Secuencia: todas. Prioridad: primera disponible. Alternancia: una por pulsacion.
+    text-wrap: true
+    text-align: left
+
+  HelperThemeButton
+    id: save
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 326
+    margin-top: 481
+    size: 116 26
+    text: Guardar
+
+  HelperThemeButton
+    id: cancel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 450
+    margin-top: 481
+    size: 116 26
+    text: Cancelar
+
+CustomHotkeyCopyWindow < HelperThemeWindow
+  id: CustomHotkeyCopyWindow
+  text: Copiar grupo a perfil
+  size: 430 180
+  @onEscape: self:hide()
+
+  HelperThemeCombo
+    id: profile
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 0
+    size: 396 24
+
+  HelperThemeLabel
+    id: notice
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 0
+    margin-top: 33
+    size: 396 65
+    text: 
+    text-wrap: true
+    text-align: left
+
+  HelperThemeButton
+    id: save
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 150
+    margin-top: 111
+    size: 116 24
+    text: Copiar
+
+  HelperThemeButton
+    id: cancel
+    anchors.left: parent.left
+    anchors.top: parent.top
+    margin-left: 278
+    margin-top: 111
+    size: 118 24
+    text: Cancelar

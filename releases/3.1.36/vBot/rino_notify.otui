@@ -1,0 +1,529 @@
+RinoNotifyWindow < HelperThemeWindow
+  text: Notificaciones al celular (Telegram)
+  size: 500 674
+  padding: 14
+  padding-top: 30
+  @onEscape: self:hide()
+
+  HelperThemeCheck
+    id: enabled
+    anchors.top: parent.top
+    anchors.left: parent.left
+    text: Activar notificaciones
+    width: 300
+
+  HelperThemeLabel
+    id: lblToken
+    anchors.top: enabled.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    width: 110
+    text: Token del bot:
+
+  HelperThemeInput
+    id: token
+    anchors.top: lblToken.top
+    anchors.left: lblToken.right
+    anchors.right: parent.right
+    margin-top: -3
+    height: 22
+
+  HelperThemeLabel
+    id: lblChat
+    anchors.top: lblToken.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    width: 110
+    text: Chat vinculado:
+
+  HelperThemeButton
+    id: link
+    anchors.top: lblChat.top
+    anchors.right: parent.right
+    margin-top: -4
+    size: 130 22
+    text: Vincular chat
+
+  HelperThemeInput
+    id: chat
+    anchors.top: lblChat.top
+    anchors.left: lblChat.right
+    anchors.right: link.left
+    margin-top: -3
+    margin-right: 6
+    height: 22
+
+  HelperThemeLabel
+    id: status
+    anchors.top: lblChat.bottom
+    anchors.left: parent.left
+    anchors.right: parent.right
+    margin-top: 10
+    height: 46
+    text-wrap: true
+    text: ...
+
+  HelperThemeCheck
+    id: remote
+    anchors.top: status.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 440
+    text: Responder y controlar desde el celular (/ayuda)
+
+  HelperThemeLabel
+    id: lblCd
+    anchors.top: remote.bottom
+    anchors.left: parent.left
+    margin-top: 12
+    width: 150
+    text: Espera entre avisos (s):
+
+  HelperThemeSpin
+    id: cooldown
+    anchors.top: lblCd.top
+    anchors.left: lblCd.right
+    margin-top: -3
+    width: 50
+    minimum: 0
+    maximum: 3600
+    step: 5
+
+  HelperThemeLabel
+    id: lblHp
+    anchors.top: lblCd.top
+    anchors.left: cooldown.right
+    margin-left: 18
+    width: 85
+    text: Vida baja %:
+
+  HelperThemeSpin
+    id: hp
+    anchors.top: lblCd.top
+    anchors.left: lblHp.right
+    margin-top: -3
+    width: 50
+    minimum: 1
+    maximum: 99
+    step: 1
+
+  HelperThemeLabel
+    id: lblPer
+    anchors.top: lblCd.bottom
+    anchors.left: parent.left
+    margin-top: 14
+    width: 220
+    text: Reporte periodico cada (min, 0 = no):
+
+  HelperThemeSpin
+    id: periodic
+    anchors.top: lblPer.top
+    anchors.left: lblPer.right
+    margin-top: -3
+    width: 50
+    minimum: 0
+    maximum: 720
+    step: 5
+
+  HelperThemeLabel
+    id: lblIdle
+    anchors.top: lblPer.top
+    anchors.left: periodic.right
+    margin-left: 18
+    width: 105
+    text: Ausente (min):
+    tooltip: Los avisos (celular y Telegram) solo salen si nadie toca este cliente (teclado o raton) desde hace estos minutos. Mientras juegas aqui no avisa.
+
+  HelperThemeSpin
+    id: idleMin
+    anchors.top: lblPer.top
+    anchors.left: lblIdle.right
+    margin-top: -3
+    width: 50
+    minimum: 1
+    maximum: 240
+    step: 1
+
+  HelperThemeLabel
+    id: hdrName
+    anchors.top: lblPer.bottom
+    anchors.left: parent.left
+    margin-top: 16
+    width: 200
+    text: Evento
+
+  HelperThemeLabel
+    id: hdr_alert
+    anchors.top: hdrName.top
+    anchors.left: parent.left
+    margin-left: 262
+    width: 70
+    text: Aviso
+
+  HelperThemeLabel
+    id: hdr_shot
+    anchors.top: hdrName.top
+    anchors.left: parent.left
+    margin-left: 342
+    width: 70
+    text: Foto
+
+  HelperThemeLabel
+    id: hdr_save
+    anchors.top: hdrName.top
+    anchors.left: parent.left
+    margin-left: 422
+    width: 70
+    text: Guardar
+
+  HelperThemeLabel
+    id: n_levelup
+    anchors.top: hdrName.bottom
+    anchors.left: parent.left
+    margin-top: 8
+    width: 240
+    text: Subir de nivel
+
+  HelperThemeCheck
+    id: c_levelup_alert
+    anchors.top: n_levelup.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_levelup_shot
+    anchors.top: n_levelup.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_levelup_save
+    anchors.top: n_levelup.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_skillup
+    anchors.top: n_levelup.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Subir de skill
+
+  HelperThemeCheck
+    id: c_skillup_alert
+    anchors.top: n_skillup.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_skillup_shot
+    anchors.top: n_skillup.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_skillup_save
+    anchors.top: n_skillup.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_pk
+    anchors.top: n_skillup.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Me atacan (jugador)
+
+  HelperThemeCheck
+    id: c_pk_alert
+    anchors.top: n_pk.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_pk_shot
+    anchors.top: n_pk.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_pk_save
+    anchors.top: n_pk.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_death
+    anchors.top: n_pk.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Muerte
+
+  HelperThemeCheck
+    id: c_death_alert
+    anchors.top: n_death.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_death_shot
+    anchors.top: n_death.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_death_save
+    anchors.top: n_death.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_pm
+    anchors.top: n_death.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Mensaje privado
+
+  HelperThemeCheck
+    id: c_pm_alert
+    anchors.top: n_pm.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_pm_shot
+    anchors.top: n_pm.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_pm_save
+    anchors.top: n_pm.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_player
+    anchors.top: n_pm.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Jugador en pantalla
+
+  HelperThemeCheck
+    id: c_player_alert
+    anchors.top: n_player.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_player_shot
+    anchors.top: n_player.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_player_save
+    anchors.top: n_player.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_lowhp
+    anchors.top: n_player.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Vida baja
+
+  HelperThemeCheck
+    id: c_lowhp_alert
+    anchors.top: n_lowhp.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_lowhp_shot
+    anchors.top: n_lowhp.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_lowhp_save
+    anchors.top: n_lowhp.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_periodic
+    anchors.top: n_lowhp.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Reporte periodico
+
+  HelperThemeCheck
+    id: c_periodic_alert
+    anchors.top: n_periodic.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_periodic_shot
+    anchors.top: n_periodic.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_periodic_save
+    anchors.top: n_periodic.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_supplies
+    anchors.top: n_periodic.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Pocos suministros
+    tooltip: Queda la mitad del minimo de recarga de Supplies, o menos.
+
+  HelperThemeCheck
+    id: c_supplies_alert
+    anchors.top: n_supplies.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_supplies_shot
+    anchors.top: n_supplies.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_supplies_save
+    anchors.top: n_supplies.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeLabel
+    id: n_cap
+    anchors.top: n_supplies.bottom
+    anchors.left: parent.left
+    margin-top: 6
+    width: 240
+    text: Sin capacidad
+    tooltip: La capacidad libre baja de la mitad de la de recarga (o de 20 sin recarga por capacidad).
+
+  HelperThemeCheck
+    id: c_cap_alert
+    anchors.top: n_cap.top
+    anchors.left: parent.left
+    margin-left: 270
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_cap_shot
+    anchors.top: n_cap.top
+    anchors.left: parent.left
+    margin-left: 350
+    margin-top: -2
+    width: 20
+
+  HelperThemeCheck
+    id: c_cap_save
+    anchors.top: n_cap.top
+    anchors.left: parent.left
+    margin-left: 430
+    margin-top: -2
+    width: 20
+
+  HelperThemeButton
+    id: close
+    anchors.right: parent.right
+    anchors.bottom: parent.bottom
+    size: 70 22
+    text: Cerrar
+
+  HelperThemeButton
+    id: testMsg
+    anchors.left: parent.left
+    anchors.bottom: parent.bottom
+    size: 100 22
+    text: Probar aviso
+
+  HelperThemeButton
+    id: testShot
+    anchors.left: testMsg.right
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    size: 110 22
+    text: Probar captura
+
+  HelperThemeButton
+    id: openDir
+    anchors.left: testShot.right
+    anchors.bottom: parent.bottom
+    margin-left: 6
+    size: 100 22
+    text: Abrir carpeta

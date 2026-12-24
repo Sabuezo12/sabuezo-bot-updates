@@ -1,0 +1,364 @@
+PartySupportWindow < HelperThemeWindow
+  text: Apoyo del equipo
+  size: 390 278
+  padding: 10
+  @onEscape: self:hide()
+
+  HelperThemeButton
+    id: settingsTab
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 0
+    width: 120
+    height: 20
+    text: Ajustes
+
+  HelperThemeButton
+    id: teamTab
+    anchors.left: parent.left
+    margin-left: 125
+    anchors.top: parent.top
+    margin-top: 0
+    width: 120
+    height: 20
+    text: Aliados
+
+  HelperThemeButton
+    id: helpTab
+    anchors.left: parent.left
+    margin-left: 250
+    anchors.top: parent.top
+    margin-top: 0
+    width: 120
+    height: 20
+    text: Ayuda
+
+  HelperThemeLabel
+    id: leaders
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 24
+    height: 18
+    anchors.right: parent.right
+
+  HelperThemeLabel
+    id: status
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 44
+    height: 26
+    anchors.right: parent.right
+    text-wrap: true
+
+  Panel
+    id: settingsPage
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 73
+    anchors.right: parent.right
+    anchors.bottom: close.top
+    margin-bottom: 4
+    visible: true
+
+    HelperThemeCheck
+      id: enabled
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 0
+      width: 180
+      height: 18
+      text: Apoyo automatico
+      tooltip: Master de curas, buffs y rescates. Se usa con Auto Party o Teamhunt; solo miembros reales.
+
+    HelperThemeCheck
+      id: buffs
+      anchors.left: parent.left
+      margin-left: 190
+      anchors.top: parent.top
+      margin-top: 0
+      width: 180
+      height: 18
+      text: Buff de mi vocacion
+      tooltip: Renueva tu bonificacion de party cuando faltan aliados por cubrir; respeta cooldowns.
+
+    HelperThemeCheck
+      id: rescue
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 20
+      width: 180
+      height: 18
+      text: Rescatar aliados
+      tooltip: Prioridad: magos, Paladin, Monk y EK. Un EK rodeado recibe curas sin arrastrar al equipo hacia su box.
+
+    HelperThemeCheck
+      id: move
+      anchors.left: parent.left
+      margin-left: 190
+      anchors.top: parent.top
+      margin-top: 20
+      width: 180
+      height: 18
+      text: Acercarme si es seguro
+      tooltip: Permite acercarse brevemente para ayudar. Tu vida, mana, movimiento manual y escapes tienen prioridad.
+
+    HelperThemeCheck
+      id: heal
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 40
+      width: 180
+      height: 18
+      text: Curar (Druid / Monk)
+      tooltip: Usa Friend Healer incluso con su master OFF; respeta los spells OFF y sus umbrales. Mas Res aprovecha la cura propia y de aliados.
+
+    HelperThemeCheck
+      id: taunt
+      anchors.left: parent.left
+      margin-left: 190
+      anchors.top: parent.top
+      margin-top: 40
+      width: 180
+      height: 18
+      text: Exeta Res (Knight)
+      tooltip: Intenta quitar monstruos a un aliado en peligro si estan a tu alcance.
+
+    HelperThemeCheck
+      id: manaItems
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 60
+      width: 180
+      height: 18
+      text: Dar mana
+      tooltip: Pocion al aliado junto a ti, con mana reciente de Navi. Conserva 20 pociones; si falla se detiene hasta Revisar.
+
+    HelperThemeCheck
+      id: healthItems
+      anchors.left: parent.left
+      margin-left: 190
+      anchors.top: parent.top
+      margin-top: 60
+      width: 180
+      height: 18
+      text: Dar vida
+      tooltip: Pocion de vida al aliado junto a ti con HP bajo. Selecciona el objeto y activa esta opcion. Conserva 20; exige consumo y subida de HP.
+
+    HelperThemeLabel
+      id: thresholds
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 84
+      width: 40
+      height: 20
+      text: HP <=
+
+    HelperThemeInput
+      id: rescueHp
+      anchors.left: parent.left
+      margin-left: 44
+      anchors.top: parent.top
+      margin-top: 84
+      width: 34
+      height: 20
+
+    HelperThemeLabel
+      id: manaThresholdLabel
+      anchors.left: parent.left
+      margin-left: 124
+      anchors.top: parent.top
+      margin-top: 84
+      width: 40
+      height: 20
+      text: MP <=
+
+    HelperThemeInput
+      id: manaLow
+      anchors.left: parent.left
+      margin-left: 168
+      anchors.top: parent.top
+      margin-top: 84
+      width: 34
+      height: 20
+
+    HelperThemeLabel
+      id: rangeLabel
+      anchors.left: parent.left
+      margin-left: 246
+      anchors.top: parent.top
+      margin-top: 84
+      width: 40
+      height: 20
+      text: Radio
+
+    HelperThemeInput
+      id: maxRange
+      anchors.left: parent.left
+      margin-left: 290
+      anchors.top: parent.top
+      margin-top: 84
+      width: 34
+      height: 20
+
+    HelperThemeLabel
+      id: manaLabel
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 113
+      width: 35
+      height: 20
+      text: Mana
+
+    BotItem
+      id: manaItem
+      anchors.left: parent.left
+      margin-left: 38
+      anchors.top: parent.top
+      margin-top: 108
+      width: 30
+      height: 30
+      tooltip: Arrastra aqui la pocion. Solo selecciona el ID; no mueve ni consume el objeto.
+
+    HelperThemeLabel
+      id: manaId
+      anchors.left: parent.left
+      margin-left: 74
+      anchors.top: parent.top
+      margin-top: 113
+      width: 72
+      height: 20
+
+    HelperThemeButton
+      id: clearMana
+      anchors.left: parent.left
+      margin-left: 150
+      anchors.top: parent.top
+      margin-top: 113
+      width: 20
+      height: 20
+      text: X
+      tooltip: Quitar la seleccion de esta pocion.
+
+    HelperThemeLabel
+      id: healthLabel
+      anchors.left: parent.left
+      margin-left: 190
+      anchors.top: parent.top
+      margin-top: 113
+      width: 35
+      height: 20
+      text: Vida
+
+    BotItem
+      id: healthItem
+      anchors.left: parent.left
+      margin-left: 228
+      anchors.top: parent.top
+      margin-top: 108
+      width: 30
+      height: 30
+      tooltip: Arrastra aqui la pocion. Solo selecciona el ID; no mueve ni consume el objeto.
+
+    HelperThemeLabel
+      id: healthId
+      anchors.left: parent.left
+      margin-left: 264
+      anchors.top: parent.top
+      margin-top: 113
+      width: 72
+      height: 20
+
+    HelperThemeButton
+      id: clearHealth
+      anchors.left: parent.left
+      margin-left: 340
+      anchors.top: parent.top
+      margin-top: 113
+      width: 20
+      height: 20
+      text: X
+      tooltip: Quitar la seleccion de esta pocion.
+
+    HelperThemeLabel
+      id: itemHint
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 143
+      width: 282
+      height: 16
+      text: Arrastra pociones; se guarda al momento.
+
+    HelperThemeButton
+      id: retryMana
+      anchors.left: parent.left
+      margin-left: 290
+      anchors.top: parent.top
+      margin-top: 140
+      width: 80
+      height: 20
+      text: Revisar
+      tooltip: Tras revisar el servidor y las pociones, permite reintentar resultados rechazados o sin confirmar.
+
+  Panel
+    id: teamPage
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 73
+    anchors.right: parent.right
+    anchors.bottom: close.top
+    margin-bottom: 4
+    visible: false
+
+    HelperThemeMultiline
+      id: roster
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      editable: false
+      text-align: topLeft
+
+  Panel
+    id: helpPage
+    anchors.left: parent.left
+    margin-left: 0
+    anchors.top: parent.top
+    margin-top: 73
+    anchors.right: parent.right
+    anchors.bottom: close.top
+    margin-bottom: 4
+    visible: false
+
+    HelperThemeMultiline
+      id: helpText
+      anchors.left: parent.left
+      margin-left: 0
+      anchors.top: parent.top
+      margin-top: 0
+      anchors.right: parent.right
+      anchors.bottom: parent.bottom
+      editable: false
+      text-align: topLeft
+
+  HelperThemeButton
+    id: close
+    anchors.left: parent.left
+    margin-left: 290
+    width: 80
+    height: 22
+    text: Cerrar
+    anchors.bottom: parent.bottom
